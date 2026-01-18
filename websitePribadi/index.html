@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eugenia Academic Website - Portfolio & Learning Space</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --text-light: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin-bottom: 20px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .profile p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 10px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 80px;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            margin-bottom: 80px;
+        }
+
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        .content-section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        /* Definition Box */
+        .definition-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-left: 4px solid var(--primary);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .definition-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .definition-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Info List */
+        .info-list {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .info-list h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .info-list ul {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .info-list strong {
+            color: var(--text-light);
+        }
+
+        /* Platform Grid */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .platform-item {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .platform-item:hover {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .platform-item h4 {
+            font-size: 16px;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .platform-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .project-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .project-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* SWOT & Porter Grid */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .analysis-card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .analysis-card h4 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .analysis-card ul {
+            list-style: none;
+        }
+
+        .analysis-card li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .analysis-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .strength { border-left: 4px solid #10b981; }
+        .weakness { border-left: 4px solid #ef4444; }
+        .opportunity { border-left: 4px solid #3b82f6; }
+        .threat { border-left: 4px solid #f59e0b; }
+
+        /* Porter Card */
+        .porter-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .porter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .porter-card h4 {
+            font-size: 20px;
+            color: white;
+        }
+
+        .badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-high { background: #ef4444; color: white; }
+        .badge-low { background: #10b981; color: white; }
+        .badge-very-high { background: #dc2626; color: white; }
+
+        .porter-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Example Section */
+        .example-section {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .example-section h3 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+
+        /* Academic Section */
+        .academic-card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .academic-card:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .academic-card h3 {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Footer */
+        footer {
+            margin-left: 280px;
+            padding: 40px 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-left: 240px;
+                padding: 40px 40px;
+            }
+            footer {
+                margin-left: 240px;
+                padding: 30px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 30px 20px;
+            }
+            footer {
+                margin-left: 0;
+                padding: 30px 20px;
+            }
+            .hero-section h1 {
+                font-size: 36px;
+            }
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="profile">
+            <div class="https://drive.google.com/file/d/1ppcVt2-qk00ZHMWfFw1WvKqgDUzbnK0t/view?usp=sharing">👤</div>
+            <h2>Eugenia Grasela Maia</h2>
+            <p>Academic Enthusiast</p>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#home" class="active">🏠 Home</a></li>
+            <li><a href="#swot">📊 SWOT Analysis</a></li>
+            <li><a href="#porter">🎯 Porter's Five Forces</a></li>
+            <li><a href="#opensource">💻 Open Source</a></li>
+            <li><a href="#world">🌏 Pendataran Dunia</a></li>
+            <li><a href="#academic">🎓 Fasilitasi Akademik</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <h1>Eugenia Academic Website</h1>
+            <p>Eksplorasi mendalam tentang analisis bisnis strategis, filosofi open source, ekosistem teknologi global, dan dukungan akademik komprehensif untuk mahasiswa.</p>
+        </section>
+
+        <!-- SWOT Analysis -->
+        <section class="content-section" id="swot">
+            <h2 class="section-title">📊 Analisis SWOT</h2>
+            <p class="section-subtitle">Strategic analysis framework untuk evaluasi kompetitif dan identifikasi peluang pertumbuhan</p>
+
+            <div class="definition-box">
+                <h3>Apa itu Analisis SWOT?</h3>
+                <p>SWOT (Strengths, Weaknesses, Opportunities, Threats) adalah framework analisis strategis yang digunakan untuk mengevaluasi posisi kompetitif suatu organisasi, proyek, atau individu. Framework ini membantu mengidentifikasi faktor internal (kekuatan dan kelemahan) serta faktor eksternal (peluang dan ancaman) yang mempengaruhi kesuksesan.</p>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="analysis-card strength">
+                    <h4>💪 Strengths (Kekuatan)</h4>
+                    <ul>
+                        <li>Diferensiasi konten unik</li>
+                        <li>Nilai edukatif tinggi</li>
+                        <li>Kredibilitas personal branding</li>
+                        <li>Fleksibilitas platform</li>
+                        <li>Multi-fungsi learning hub</li>
+                    </ul>
+                </div>
+
+                <div class="analysis-card weakness">
+                    <h4>⚠️ Weaknesses (Kelemahan)</h4>
+                    <ul>
+                        <li>Keterbatasan sumber daya</li>
+                        <li>Dependency pada individu</li>
+                        <li>Tantangan SEO visibility</li>
+                        <li>Sistem verifikasi terbatas</li>
+                        <li>Fitur interaktivitas minimal</li>
+                    </ul>
+                </div>
+
+                <div class="analysis-card opportunity">
+                    <h4>🌟 Opportunities (Peluang)</h4>
+                    <ul>
+                        <li>Pertumbuhan komunitas open source</li>
+                        <li>Demand academic mentoring tinggi</li>
+                        <li>Potensi monetisasi beragam</li>
+                        <li>Networking profesional global</li>
+                        <li>Ekspansi content formats</li>
+                    </ul>
+                </div>
+
+                <div class="analysis-card threat">
+                    <h4>⚡ Threats (Ancaman)</h4>
+                    <ul>
+                        <li>Kompetisi platform established</li>
+                        <li>Perubahan algoritma search</li>
+                        <li>Risiko plagiarism content</li>
+                        <li>Saturasi konten digital</li>
+                        <li>Cybersecurity vulnerabilities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-section">
+                <h3>📌 Contoh Penerapan SWOT: Startup Edtech Indonesia</h3>
+                
+                <div class="info-list">
+                    <h3>Strengths</h3>
+                    <ul>
+                        <li><strong>Pemahaman lokal:</strong> Mengerti kebutuhan dan kultur pendidikan Indonesia</li>
+                        <li><strong>Platform mobile-first:</strong> Optimized untuk penggunaan smartphone</li>
+                        <li><strong>Konten bahasa Indonesia:</strong> Materi dalam bahasa yang mudah dipahami</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Weaknesses</h3>
+                    <ul>
+                        <li><strong>Brand awareness rendah:</strong> Belum dikenal luas dibanding kompetitor besar</li>
+                        <li><strong>Keterbatasan funding:</strong> Budget marketing dan development terbatas</li>
+                        <li><strong>Tim kecil:</strong> Kapasitas produksi konten terbatas</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Opportunities</h3>
+                    <ul>
+                        <li><strong>Penetrasi internet meningkat:</strong> Akses internet di daerah berkembang pesat</li>
+                        <li><strong>Kebijakan pemerintah:</strong> Dukungan digitalisasi pendidikan</li>
+                        <li><strong>Kolaborasi institusi:</strong> Partnership dengan sekolah dan universitas</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Threats</h3>
+                    <ul>
+                        <li><strong>Kompetitor global:</strong> Coursera, Udemy masuk pasar Indonesia</li>
+                        <li><strong>Perubahan regulasi:</strong> Kebijakan baru terkait edtech</li>
+                        <li><strong>Piracy konten:</strong> Konten premium dibagikan ilegal</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Porter's Five Forces -->
+        <section class="content-section" id="porter">
+            <h2 class="section-title">🎯 Porter's Five Forces</h2>
+            <p class="section-subtitle">Model analisis kompetitif untuk memahami intensitas persaingan dan daya tarik industri</p>
+
+            <div class="definition-box">
+                <h3>Apa itu Porter's Five Forces?</h3>
+                <p>Porter's Five Forces adalah framework analisis kompetitif yang dikembangkan oleh Michael Porter dari Harvard Business School. Model ini mengidentifikasi lima kekuatan yang menentukan intensitas kompetisi dan profitabilitas dalam suatu industri: ancaman pendatang baru, kekuatan tawar pemasok, kekuatan tawar pembeli, ancaman produk substitusi, dan persaingan kompetitif.</p>
+            </div>
+
+            <div class="porter-card">
+                <div class="porter-header">
+                    <h4>1. Threat of New Entrants</h4>
+                    <span class="badge badge-high">TINGGI</span>
+                </div>
+                <p>Barrier to entry sangat rendah untuk membuat website pribadi. Siapa saja dapat membuat platform serupa dengan minimal investment menggunakan tools gratis seperti WordPress, GitHub Pages, atau Wix.</p>
+            </div>
+
+            <div class="porter-card">
+                <div class="porter-header">
+                    <h4>2. Bargaining Power of Suppliers</h4>
+                    <span class="badge badge-low">RENDAH</span>
+                </div>
+                <p>Banyak alternatif providers untuk hosting, domain, dan infrastructure dengan harga kompetitif. Switching cost minimal dan tidak ada vendor lock-in signifikan.</p>
+            </div>
+
+            <div class="porter-card">
+                <div class="porter-header">
+                    <h4>3. Bargaining Power of Buyers</h4>
+                    <span class="badge badge-high">TINGGI</span>
+                </div>
+                <p>Pengunjung memiliki unlimited alternatives dan zero switching cost. User engagement dan retention menjadi challenge utama dalam attention economy.</p>
+            </div>
+
+            <div class="porter-card">
+                <div class="porter-header">
+                    <h4>4. Threat of Substitutes</h4>
+                    <span class="badge badge-very-high">SANGAT TINGGI</span>
+                </div>
+                <p>Berbagai substitutes tersedia: GitHub untuk open source, Medium untuk articles, YouTube untuk tutorials, dosen pembimbing untuk akademik, dan platform bimbel online/offline.</p>
+            </div>
+
+            <div class="porter-card">
+                <div class="porter-header">
+                    <h4>5. Competitive Rivalry</h4>
+                    <span class="badge badge-very-high">SANGAT TINGGI</span>
+                </div>
+                <p>Persaingan sangat intense dengan tech bloggers, educational platforms, dan content creators dari berbagai scale. Differentiation menjadi kunci survival.</p>
+            </div>
+
+            <div class="example-section">
+                <h3>📌 Contoh Penerapan Porter: Industri E-Commerce Indonesia</h3>
+                
+                <div class="info-list">
+                    <h3>1. Ancaman Pendatang Baru (SEDANG)</h3>
+                    <ul>
+                        <li><strong>Barrier moderate:</strong> Butuh modal untuk inventory, platform, dan marketing</li>
+                        <li><strong>Regulasi:</strong> Persyaratan lisensi dan compliance</li>
+                        <li><strong>Brand loyalty:</strong> Pengguna cenderung stick ke platform yang sudah dipercaya</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>2. Kekuatan Pemasok (SEDANG-TINGGI)</h3>
+                    <ul>
+                        <li><strong>Supplier bervariasi:</strong> Banyak supplier untuk produk umum, terbatas untuk niche</li>
+                        <li><strong>Exclusive brands:</strong> Brand tertentu punya bargaining power tinggi</li>
+                        <li><strong>Distribution deals:</strong> Kontrak eksklusif membatasi pilihan</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>3. Kekuatan Pembeli (TINGGI)</h3>
+                    <ul>
+                        <li><strong>Price comparison:</strong> Mudah membandingkan harga antar platform</li>
+                        <li><strong>Low switching cost:</strong> Gampang pindah ke kompetitor</li>
+                        <li><strong>Reviews & ratings:</strong> Transparency meningkatkan buyer power</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>4. Ancaman Substitusi (TINGGI)</h3>
+                    <ul>
+                        <li><strong>Offline retail:</strong> Toko fisik masih populer</li>
+                        <li><strong>Social commerce:</strong> Instagram, Facebook Marketplace</li>
+                        <li><strong>C2C platforms:</strong> OLX, Carousell untuk second-hand</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>5. Persaingan (SANGAT TINGGI)</h3>
+                    <ul>
+                        <li><strong>Major players:</strong> Tokopedia, Shopee, Lazada, Bukalapak bersaing ketat</li>
+                        <li><strong>Price wars:</strong> Kompetisi harga dan discount agresif</li>
+                        <li><strong>Innovation race:</strong> Fitur baru terus diluncurkan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Open Source -->
+        <section class="content-section" id="opensource">
+            <h2 class="section-title">💻 Filosofi Open Source</h2>
+            <p class="section-subtitle">Transparansi, kolaborasi, dan kebebasan dalam pengembangan teknologi</p>
+
+            <div class="definition-box">
+                <h3>Apa itu Open Source?</h3>
+                <p>Open source adalah pendekatan pengembangan software yang menekankan transparansi, kolaborasi, dan kebebasan. Source code dibuat tersedia untuk umum, memungkinkan siapa saja untuk melihat, memodifikasi, dan mendistribusikan software.</p>
+            </div>
+
+            <div class="info-list">
+                <h3>Prinsip-Prinsip Open Source</h3>
+                <ul>
+                    <li><strong>Transparansi:</strong> Kode sumber terbuka untuk diperiksa dan diaudit oleh siapa saja</li>
+                    <li><strong>Kolaborasi:</strong> Komunitas global bekerja sama untuk meningkatkan software</li>
+                    <li><strong>Kebebasan:</strong> Pengguna memiliki kebebasan untuk menggunakan, mempelajari, dan memodifikasi software</li>
+                    <li><strong>Meritokrasi:</strong> Kontribusi dinilai berdasarkan kualitas, bukan sumber atau status</li>
+                    <li><strong>Inklusivitas:</strong> Terbuka untuk semua orang tanpa diskriminasi</li>
+                </ul>
+            </div>
+
+            <div class="info-list">
+                <h3>Manfaat Open Source</h3>
+                <ul>
+                    <li><strong>Keamanan lebih baik:</strong> Melalui peer review dan audit komunitas</li>
+                    <li><strong>Inovasi lebih cepat:</strong> Dengan kontribusi dari developer global</li>
+                    <li><strong>Biaya lebih rendah:</strong> Tanpa lisensi proprietary yang mahal</li>
+                    <li><strong>Fleksibilitas tinggi:</strong> Customization sesuai kebutuhan spesifik</li>
+                    <li><strong>Menghindari vendor lock-in:</strong> Tidak terikat pada satu vendor tertentu</li>
+                    <li><strong>Pembelajaran mudah:</strong> Akses ke code untuk belajar best practices</li>
+                </ul>
+            </div>
+
+            <div class="info-list">
+                <h3>Lisensi Open Source Populer</h3>
+                <ul>
+                    <li><strong>MIT License:</strong> Sangat permisif dengan minimal restrictions</li>
+                    <li><strong>GPL (GNU General Public License):</strong> Copyleft, mengharuskan derivative works tetap open source</li>
+                    <li><strong>Apache License 2.0:</strong> Permisif dengan paten protection</li>
+                    <li><strong>BSD License:</strong> Sederhana dan permisif untuk commercial use</li>
+                    <li><strong>Creative Commons:</strong> Untuk konten non-software seperti dokumentasi dan media</li>
+                </ul>
+            </div>
+
+            <div class="info-list">
+                <h3>Contoh Proyek Open Source Terkenal</h3>
+                <div class="projects-grid" style="margin-top: 25px;">
+                    <div class="project-badge">Linux</div>
+                    <div class="project-badge">Git</div>
+                    <div class="project-badge">Python</div>
+                    <div class="project-badge">Node.js</div>
+                    <div class="project-badge">React</div>
+                    <div class="project-badge">Vue.js</div>
+                    <div class="project-badge">TensorFlow</div>
+                    <div class="project-badge">WordPress</div>
+                    <div class="project-badge">MySQL</div>
+                    <div class="project-badge">PostgreSQL</div>
+                    <div class="project-badge">Docker</div>
+                    <div class="project-badge">Kubernetes</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pendataran Dunia -->
+        <section class="content-section" id="world">
+            <h2 class="section-title">🌏 Pendataran Dunia dalam Teknologi</h2>
+            <p class="section-subtitle">Ekosistem global untuk registrasi, dokumentasi, dan distribusi proyek open source</p>
+
+            <div class="definition-box">
+                <h3>Apa itu Pendataran Dunia?</h3>
+                <p>Pendataran dunia (world registry) dalam konteks open source merujuk pada ekosistem global di mana proyek-proyek open source didaftarkan, didokumentasikan, dan dibagikan kepada komunitas internasional. Platform-platform ini menjadi infrastruktur penting yang memungkinkan kolaborasi lintas negara dan mendemokratisasi akses terhadap teknologi.</p>
+            </div>
+
+            <div class="info-list">
+                <h3>Platform Utama Pendataran Dunia</h3>
+                <div class="platform-grid" style="margin-top: 25px;">
+                    <div class="platform-item">
+                        <h4>GitHub</h4>
+                        <p>Platform hosting terbesar dengan 100M+ repository</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>GitLab</h4>
+                        <p>Platform
+
+                            <div class="platform-item">
+                        <h4>GitLab</h4>
+                        <p>Platform DevOps dengan CI/CD terintegrasi</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>NPM</h4>
+                        <p>Registry untuk package JavaScript/Node.js</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>PyPI</h4>
+                        <p>Python Package Index untuk library Python</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>Docker Hub</h4>
+                        <p>Registry untuk container images</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>Maven Central</h4>
+                        <p>Repository untuk Java libraries</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>RubyGems</h4>
+                        <p>Package manager untuk Ruby</p>
+                    </div>
+                    <div class="platform-item">
+                        <h4>Packagist</h4>
+                        <p>Repository untuk PHP packages</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-list">
+                <h3>Fungsi Platform Pendataran</h3>
+                <ul>
+                    <li><strong>Version Control:</strong> Tracking perubahan code dan kolaborasi tim</li>
+                    <li><strong>Issue Tracking:</strong> Manajemen bug reports dan feature requests</li>
+                    <li><strong>Documentation:</strong> Hosting dokumentasi proyek untuk developer</li>
+                    <li><strong>Distribution:</strong> Distribusi package dan dependency management</li>
+                    <li><strong>Community Building:</strong> Diskusi, contributions, dan networking</li>
+                    <li><strong>Quality Assurance:</strong> CI/CD testing dan code review</li>
+                </ul>
+            </div>
+
+            <div class="info-list">
+                <h3>Dampak Pendataran Dunia</h3>
+                <ul>
+                    <li><strong>Demokratisasi teknologi:</strong> Akses equal untuk developer di seluruh dunia</li>
+                    <li><strong>Akselerasi inovasi:</strong> Reuse dan improvement dari existing solutions</li>
+                    <li><strong>Standardisasi global:</strong> Best practices yang diadopsi secara universal</li>
+                    <li><strong>Kolaborasi lintas batas:</strong> Tim internasional bekerja pada proyek yang sama</li>
+                    <li><strong>Transparansi development:</strong> Proses pengembangan yang dapat diaudit publik</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Fasilitasi Akademik -->
+        <section class="content-section" id="academic">
+            <h2 class="section-title">🎓 Fasilitasi Akademik Mahasiswa</h2>
+            <p class="section-subtitle">Panduan komprehensif untuk perjalanan akademik dari Kerja Praktik hingga penyelesaian Skripsi</p>
+
+            <div class="definition-box">
+                <h3>Tentang Fasilitasi Akademik</h3>
+                <p>Program fasilitasi yang dirancang untuk membantu mahasiswa menavigasi proses akademik penting mulai dari Kerja Praktik (KP) hingga penyelesaian Skripsi. Mencakup panduan tahapan, tips sukses, dan strategi menghadapi setiap fase dengan optimal.</p>
+            </div>
+
+            <div class="academic-card">
+                <h3>📋 Fase 1: Pendaftaran Kerja Praktik (KP)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Langkah awal untuk memulai Kerja Praktik dengan persiapan yang matang</p>
+                
+                <div class="info-list" style="margin-top: 0;">
+                    <h3>Tahapan Pendaftaran</h3>
+                    <ul>
+                        <li><strong>Penelusuran tempat KP:</strong> Identifikasi perusahaan/instansi yang sesuai dengan minat dan jurusan</li>
+                        <li><strong>Pengumpulan persyaratan:</strong> Transkrip nilai, surat pengantar dari kampus, CV, dan portofolio</li>
+                        <li><strong>Penyusunan proposal KP:</strong> Outline rencana kegiatan dan tujuan pembelajaran</li>
+                        <li><strong>Pemilihan dosen pembimbing:</strong> Konsultasi dengan dosen yang kompeten di bidang terkait</li>
+                        <li><strong>Pengajuan persetujuan:</strong> Submit dokumen ke jurusan untuk approval</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Tips Sukses</h3>
+                    <ul>
+                        <li>Mulai mencari tempat KP minimal 3 bulan sebelum periode pelaksanaan</li>
+                        <li>Siapkan beberapa alternatif perusahaan untuk backup plan</li>
+                        <li>Networking dengan alumni yang pernah KP di tempat yang dituju</li>
+                        <li>Pastikan bidang KP relevan dengan rencana skripsi untuk continuity</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="academic-card">
+                <h3>🎤 Fase 2: Seminar Proposal KP</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Presentasi rencana Kerja Praktik di hadapan dosen penguji</p>
+                
+                <div class="info-list" style="margin-top: 0;">
+                    <h3>Komponen Seminar</h3>
+                    <ul>
+                        <li><strong>Presentasi proposal:</strong> Paparan rencana kegiatan, tujuan, dan metodologi KP (15-20 menit)</li>
+                        <li><strong>Sesi tanya jawab:</strong> Diskusi dengan dosen penguji terkait feasibility dan clarity</li>
+                        <li><strong>Revisi feedback:</strong> Penyempurnaan proposal berdasarkan masukan penguji</li>
+                        <li><strong>Persetujuan final:</strong> Mendapat approval untuk memulai pelaksanaan KP</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Persiapan Seminar</h3>
+                    <ul>
+                        <li>Buat slide presentasi yang clear, concise, dan visual</li>
+                        <li>Latihan presentasi minimal 3 kali untuk mengatur timing</li>
+                        <li>Antisipasi pertanyaan kritis dan siapkan jawaban</li>
+                        <li>Pahami betul metodologi dan tools yang akan digunakan</li>
+                        <li>Datang 15 menit lebih awal untuk setup dan mental preparation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="academic-card">
+                <h3>💼 Fase 3: Pelaksanaan KP</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Implementasi Kerja Praktik di perusahaan/instansi yang telah dipilih</p>
+                
+                <div class="info-list" style="margin-top: 0;">
+                    <h3>Aktivitas Utama</h3>
+                    <ul>
+                        <li><strong>Orientasi perusahaan:</strong> Pengenalan budaya kerja, SOP, dan tim</li>
+                        <li><strong>Pelaksanaan tugas:</strong> Mengerjakan project atau assignment yang diberikan</li>
+                        <li><strong>Dokumentasi progress:</strong> Mencatat kegiatan harian dalam logbook</li>
+                        <li><strong>Bimbingan berkala:</strong> Konsultasi rutin dengan dosen dan supervisor lapangan</li>
+                        <li><strong>Pengumpulan data:</strong> Collecting materials untuk laporan KP</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Best Practices</h3>
+                    <ul>
+                        <li>Proaktif bertanya dan learn from senior employees</li>
+                        <li>Update logbook setiap hari untuk menghindari lupa detail</li>
+                        <li>Networking dengan berbagai divisi untuk widen perspective</li>
+                        <li>Screenshot atau dokumentasi visual untuk evidence laporan</li>
+                        <li>Maintain profesionalisme dan work ethic yang baik</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="academic-card">
+                <h3>📊 Fase 4: Seminar Hasil KP</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Presentasi hasil dan pembelajaran dari pelaksanaan Kerja Praktik</p>
+                
+                <div class="info-list" style="margin-top: 0;">
+                    <h3>Konten Seminar</h3>
+                    <ul>
+                        <li><strong>Overview kegiatan:</strong> Ringkasan aktivitas yang dilakukan selama KP</li>
+                        <li><strong>Pembahasan kendala:</strong> Challenges yang dihadapi dan bagaimana mengatasinya</li>
+                        <li><strong>Solusi yang diterapkan:</strong> Problem-solving approach dan implementation</li>
+                        <li><strong>Hasil yang dicapai:</strong> Output, deliverables, dan learning outcomes</li>
+                        <li><strong>Refleksi pembelajaran:</strong> Skill dan knowledge yang diperoleh</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Struktur Laporan KP</h3>
+                    <ul>
+                        <li>BAB I: Pendahuluan (latar belakang, tujuan, manfaat)</li>
+                        <li>BAB II: Profil perusahaan (sejarah, visi-misi, struktur organisasi)</li>
+                        <li>BAB III: Landasan teori (konsep dan framework yang digunakan)</li>
+                        <li>BAB IV: Pelaksanaan KP (deskripsi kegiatan dan hasil)</li>
+                        <li>BAB V: Penutup (kesimpulan, saran, refleksi)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="academic-card">
+                <h3>🎯 Fase 5: Persiapan & Seminar Skripsi</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Tahap akhir menuju kelulusan: dari proposal hingga sidang akhir skripsi</p>
+                
+                <div class="info-list" style="margin-top: 0;">
+                    <h3>Timeline Skripsi</h3>
+                    <ul>
+                        <li><strong>Pendaftaran skripsi:</strong> Submit persyaratan administratif (SKS, nilai, bebas tunggakan)</li>
+                        <li><strong>Penyusunan proposal:</strong> Develop research proposal dengan topic yang feasible</li>
+                        <li><strong>Seminar proposal:</strong> Presentasi dan defense proposal di hadapan penguji</li>
+                        <li><strong>Pelaksanaan penelitian:</strong> Data collection, analysis, dan writing process</li>
+                        <li><strong>Seminar hasil:</strong> Presentasi findings dan progress penelitian</li>
+                        <li><strong>Sidang akhir:</strong> Final defense dan approval untuk kelulusan</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Tips Menyelesaikan Skripsi</h3>
+                    <ul>
+                        <li>Pilih topik yang genuinely menarik untuk maintain motivation</li>
+                        <li>Set realistic milestones dan deadline untuk setiap chapter</li>
+                        <li>Konsultasi rutin dengan dosen pembimbing (minimal 2 minggu sekali)</li>
+                        <li>Join skripsi buddy group untuk mutual support dan accountability</li>
+                        <li>Mulai writing early, jangan tunggu semua data terkumpul</li>
+                        <li>Backup files di multiple locations (cloud, hard disk, email)</li>
+                        <li>Manfaatkan reference management tools (Mendeley, Zotero)</li>
+                        <li>Review dan revisi berulang kali sebelum submit final</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Common Pitfalls to Avoid</h3>
+                    <ul>
+                        <li>Prokrastinasi dan menunda-nunda konsultasi</li>
+                        <li>Scope penelitian terlalu luas atau ambisius</li>
+                        <li>Kurang komunikasi dengan pembimbing</li>
+                        <li>Plagiarism atau improper citation</li>
+                        <li>Tidak mengikuti format penulisan yang ditetapkan</li>
+                        <li>Mengabaikan feedback dari dosen pembimbing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-section">
+                <h3>💡 Resources & Support</h3>
+                
+                <div class="info-list">
+                    <h3>Tools Rekomendasi</h3>
+                    <ul>
+                        <li><strong>Mendeley/Zotero:</strong> Reference management untuk bibliography</li>
+                        <li><strong>Grammarly:</strong> Grammar checking dan proofreading</li>
+                        <li><strong>Google Scholar:</strong> Mencari jurnal dan paper akademik</li>
+                        <li><strong>Notion/Trello:</strong> Project management dan tracking progress</li>
+                        <li><strong>Turnitin:</strong> Plagiarism checker sebelum submit</li>
+                    </ul>
+                </div>
+
+                <div class="info-list">
+                    <h3>Support System</h3>
+                    <ul>
+                        <li>Dosen pembimbing untuk guidance akademik</li>
+                        <li>Teman seperjuangan untuk emotional support</li>
+                        <li>Alumni sebagai mentor dan role model</li>
+                        <li>Academic writing center di kampus (jika tersedia)</li>
+                        <li>Online communities (Reddit, Discord) untuk tips dan motivasi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Eugenia Academic Website. Built with passion for learning and sharing knowledge.</p>
+        <p style="margin-top: 10px; font-size: 14px;">Exploring SWOT Analysis, Porter's Five Forces, Open Source Philosophy & Academic Facilitation</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active state
+                    document.querySelectorAll('.nav-menu a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
